@@ -4,3 +4,7 @@ services:
     command: sleep infinity
     volumes:
       - ..:/workspace
+      - gcloud:/root/.config/gcloud
+
+volumes:
+  gcloud:
