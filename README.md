@@ -14,3 +14,7 @@ Ingest Netatmo Weather Station data into Google BigQuery.
     ```console
     $ gcloud services enable cloudresourcemanager.googleapis.com
     ```
+7. Crete `terraform/terraform.tfvars` file
+    ```
+    project_id = "{PROJECT_ID}"
+    ```
