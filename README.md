@@ -17,4 +17,14 @@ Ingest Netatmo Weather Station data into Google BigQuery.
 7. Crete `terraform/terraform.tfvars` file
     ```
     project_id = "{PROJECT_ID}"
+    # location = "us-central1"  # optional, single region (default: asia-northeast1)
     ```
+
+## Terraform
+```console
+$ source scripts/env.sh  # export GOOGLE_APPLICATION_CREDENTIALS
+$ cd terraform
+$ terraform init
+$ terraform plan
+$ terraform apply
+```
