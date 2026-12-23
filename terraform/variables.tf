@@ -18,3 +18,8 @@ variable "netatmo_device_id" {
   description = "MAC address of the indoor main module (e.g. 70:ee:50:xx:xx:xx)"
   type        = string
 }
+
+variable "alert_email" {
+  description = "Email address to notify when the ingest fails"
+  type        = string
+}

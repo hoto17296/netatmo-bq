@@ -39,6 +39,7 @@ Run the commands from the repository root.
     project_id        = "{PROJECT_ID}"
     netatmo_client_id = "{CLIENT_ID}"
     netatmo_device_id = "{MAC_ADDRESS}"  # indoor main module
+    alert_email       = "{EMAIL_ADDRESS}"  # notified when the job fails
     # location        = "us-central1"    # optional, single region (default: asia-northeast1)
     ```
 2. Apply (if it fails right after the APIs are enabled, wait a few minutes and retry)
@@ -65,7 +66,7 @@ Terraform does not manage the image, so run this again whenever `job/` is change
 ## Operation
 Each run calls the Netatmo `getmeasure` API once and appends up to 1024 measurements (about 3.5 days) that follow the latest `ts` in the table.
 
-- Failed runs are not retried. Later runs catch up from where the data ends.
+- Failed runs are not retried. An email is sent to `alert_email`, and later runs catch up from where the data ends.
 - If the table is empty, the job starts from about 3.5 days ago. To import older data, do it before the first run, because the job never goes back before the latest `ts`.
 - Do not run the job concurrently. Rows are appended without checking for duplicates.
 - The refresh token in Secret Manager is updated by the job when Netatmo issues a new one.
