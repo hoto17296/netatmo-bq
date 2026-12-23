@@ -1,0 +1,11 @@
+{
+  "name": "netatmo-bq",
+  "dockerComposeFile": ["compose.yaml", "compose.env.yaml"],
+  "service": "workspace",
+  "workspaceFolder": "/workspace",
+  "customizations": {
+    "vscode": {
+      "extensions": ["oxc.oxc-vscode"]
+    }
+  }
+}
