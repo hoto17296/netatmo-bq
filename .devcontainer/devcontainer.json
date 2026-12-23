@@ -5,7 +5,7 @@
   "workspaceFolder": "/workspace",
   "customizations": {
     "vscode": {
-      "extensions": ["hashicorp.terraform", "oxc.oxc-vscode"]
+      "extensions": ["hashicorp.terraform", "hediet.vscode-drawio", "oxc.oxc-vscode"]
     }
   }
 }

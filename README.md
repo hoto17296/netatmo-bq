@@ -1,16 +1,12 @@
 # Netatmo BQ
 Ingest Netatmo Weather Station data into Google BigQuery.
 
-```
-Cloud Scheduler (daily at 04:17 JST) -> Cloud Run job -> BigQuery (netatmo.indoor)
-                                            |
-                                            +-- Netatmo API
-                                            +-- Secret Manager (client secret, refresh token)
-```
+![Architecture](docs/architecture.drawio.png)
 
 - `job/`: Ingest job (TypeScript / Bun)
 - `terraform/`: Google Cloud resources
 - `scripts/`: Helper scripts
+- `docs/`: Architecture diagram (editable with [draw.io](https://app.diagrams.net/))
 
 ## Setup
 Run the commands from the repository root.
@@ -64,7 +60,7 @@ $ scripts/deploy.sh
 Terraform does not manage the image, so run this again whenever `job/` is changed.
 
 ## Operation
-Each run calls the Netatmo `getmeasure` API once and appends up to 1024 measurements (about 3.5 days) that follow the latest `ts` in the table.
+The job runs once a day at 04:17 JST. Each run calls the Netatmo `getmeasure` API once and appends up to 1024 measurements (about 3.5 days) that follow the latest `ts` in the table.
 
 - Failed runs are not retried. An email is sent to `alert_email`, and later runs catch up from where the data ends.
 - If the table is empty, the job starts from about 3.5 days ago. To import older data, do it before the first run, because the job never goes back before the latest `ts`.
